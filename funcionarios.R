@@ -34,7 +34,8 @@ func <- U %>%
 cti <- c(
     'Analista de Sistemas',
     'Técnico em Informática',
-    'Técnico de Rede de Computador'
+    'Técnico de Rede de Computador',
+    'Técnico de Telecomunicações'
 )
 ti <- U %>%
     filter(cat %in% cfunc) %>%
@@ -46,7 +47,41 @@ ti <- U %>%
 ## funcionário de STI / DTI com função distinta
 cnti <- c(
     'Seção Técnica de Informática',
-    'Divisão Técnica de Informática'
+    'Divisão Técnica de Informática',
+    'Centro de Tecnologia da Informação - "Luiz de Queiroz"',
+    'Centro de Tecnologia da Informação - Ribeirão Preto',
+    'Centro de Tecnologia da Informação - São Carlos',
+    'Centro de Tecnologia da Informação - São Paulo',
+    'Divisão de Apoio Tecnológico',
+    'Divisão de Informática',
+    'Divisão de Serviços de Ti',
+    'Divisão de Sistemas',
+    'Serviço de Informática',
+    'Serviço de Tecnologia da Informação',
+    'Serviço de Tecnologia da Informação e Comunicação',
+    'Seção de Administração de Banco de Dados',
+    'Seção de Apoio ao Desenvolvimento da Tecnologia da Informação',
+    'Seção de Conectividade',
+    'Seção de Desenvolvimento de Software',
+    'Seção de Internuvem',
+    'Seção de Informática',
+    'Seção de Redes',
+    'Seção de Serviços de Ti de "Luiz de Queiroz"',
+    'Seção de Serviços de Ti de Ribeirão Preto',
+    'Seção de Serviços de Ti de São Carlos',
+    'Seção de Sistemas ""Luiz de Queiroz',
+    'Seção de Sistemas de Ribeirão Preto',
+    'Seção de Sistemas de São Carlos',
+    'Seção de Tecnologia da Informação',
+    'St de Suporte e Produção',
+    'Setor de Conectividade',
+    'Setor de Configuração',
+    'Setor de Hardware',
+    'Setor de Redes',
+    'Setor de Software',
+    'Setor de Suporte ao Usuário',
+    'Gestão de Sistemas de Apoio Tecnológico',
+    'Gestão de Tecnologia e Informação'
 )
 nti <- U %>%
     filter(cat %in% cfunc) %>%
@@ -77,7 +112,7 @@ final_fd <- data.frame(t, prop) %>% arrange(prop) %>% filter(doc > 0) %>% filter
 # plot
 exatas <- c('IQ', 'IME', 'IFSC', 'IO', 'IF', 'IGc', 'EP', 'ICMC', 'IAG')
 unidade <- c('outros', 'exatas', 'IME')[(final_ti$unid %in% exatas) + (final_ti$unid == 'IME') + 1]
-plot <- ggplot(final_ti, aes(x=reorder(unid,-prop_ti), y=prop_ti, fill=unidade)) + geom_col() + labs(x=NULL, y='proporção TI / servidores') + coord_flip() + scale_x_discrete(guide = guide_axis(n.dodge = 2)) + theme(axis.text = element_text(size=10))
+plot <- ggplot(final_ti, aes(x=reorder(unid,-prop_ti), y=prop_ti, fill=unidade)) + geom_col() + labs(x=NULL, y='(doc + func) / TI') + coord_flip() + scale_x_discrete(guide = guide_axis(n.dodge = 2)) + theme(axis.text = element_text(size=10))
 ggsave('prop_ti.pdf', dpi = 100, unit = 'px')
 
 unidade <- c('outros', 'exatas', 'IME')[(final_fd$unid %in% exatas) + (final_fd$unid == 'IME') + 1]
